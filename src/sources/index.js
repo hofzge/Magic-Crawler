@@ -2,12 +2,16 @@
 import * as archidekt from './archidekt.js';
 import * as goldfish from './goldfish.js';
 import * as moxfield from './moxfield.js';
+import * as mtgtop8 from './mtgtop8.js';
+import * as mtgdecks from './mtgdecks.js';
 import { getText } from '../http.js';
 import { parseDecklist } from '../parse.js';
 
 export const SOURCES = {
   archidekt: { label: 'Archidekt (Suche nach Name)', crawl: archidekt.crawl },
   mtggoldfish: { label: 'MTGGoldfish (Metagame eines Formats)', crawl: goldfish.crawl },
+  mtgtop8: { label: 'MTGTop8 (neueste Turniere eines Formats)', crawl: mtgtop8.crawl },
+  mtgdecks: { label: 'MTGDecks (neueste Decklisten eines Formats)', crawl: mtgdecks.crawl },
 };
 
 export async function crawl(source, opts) {
@@ -25,6 +29,8 @@ export async function importUrl(url) {
     if (/\/archetype\//.test(url)) return goldfish.fetchArchetype(m[1]);
     return [await goldfish.fetchDeck(m[1])];
   }
+  if ((m = url.match(mtgtop8.URL_RE))) return mtgtop8.fetchEvent(m[1], { deckId: m[2] });
+  if ((m = url.match(mtgdecks.URL_RE))) return [await mtgdecks.fetchDeck(m[1], m[2])];
   // Generisch: URL liefert eine Textliste
   const text = await getText(url);
   const cards = parseDecklist(text);

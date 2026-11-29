@@ -13,7 +13,9 @@ const HELP = `Verwendung: node cli.js <befehl> [optionen]
 
   crawl archidekt [suche] [--format commander] [--limit 10] [--recent] [--min-cards 100]
   crawl mtggoldfish [--format modern] [--limit 10] [archetyp-filter]
-  import <url>                       Archidekt-, Moxfield- oder MTGGoldfish-URL
+  crawl mtgtop8 [--format modern] [--limit 10] [deckname-filter]
+  crawl mtgdecks [--format modern] [--limit 10] [deckname-filter]
+  import <url>                       Archidekt-, Moxfield-, MTGGoldfish-, MTGTop8- oder MTGDecks-URL
   import-file <datei> [--name X] [--format Y]
   list [suche]
   show <id>                          Deckliste ausgeben
