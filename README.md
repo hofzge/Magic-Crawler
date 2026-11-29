@@ -20,6 +20,8 @@ Umgebungsvariablen: `PORT` (Standard 3000), `DATA_DIR` (Standard `./data`).
 | Quelle | Was | Wie |
 |---|---|---|
 | **MTGGoldfish** | Metagame eines Formats (`modern`, `pioneer`, `standard`, `legacy`, `pauper`, …) | `/metagame/<format>/full` → Archetyp-Seiten → Deck-Download (Text) |
+| **MTGTop8** | neueste Turniere eines Formats, optional nach Deckname gefiltert | `/format?f=MO` → Event-Seiten → MTGO-Export `/mtgo?d=<id>` |
+| **MTGDecks** | neueste Decklisten eines Formats, optional nach Deckname gefiltert | `/<Format>/decklists` → Deckseite `/txt` – liegt hinter Cloudflare, kann blockiert werden |
 | **Archidekt** | Suche nach Deckname (+ Format-Filter) | öffentliche JSON-API |
 | **Moxfield** | einzelne Decks per URL | inoffizielle API – wird häufig von Cloudflare blockiert |
 | **Text / URL** | beliebige Liste (MTGO, MTGA, „4x Karte“, `SB:` …) | Einfügen in der Oberfläche oder `import-file` |

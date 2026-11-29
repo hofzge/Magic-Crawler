@@ -1,6 +1,6 @@
 {
   "name": "mtg-deck-crawler",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Crawler für Magic: The Gathering Decklisten mit Kartenbildern (Scryfall) und Deck-Diff",
   "type": "module",
   "bin": { "deck-crawler": "cli.js" },
