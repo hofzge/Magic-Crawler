@@ -12,6 +12,7 @@ function localStorageGet(k) { try { return localStorage.getItem(k); } catch { re
 function localStorageSet(k, v) { try { localStorage.setItem(k, v); } catch { /* egal */ } }
 
 async function api(path, opts = {}) {
+  if (window.MobileApi) return window.MobileApi(path, opts); // Android-App: Logik läuft lokal
   const res = await fetch(`/api${path}`, {
     ...opts,
     headers: opts.body ? { 'Content-Type': 'application/json' } : {},

@@ -67,3 +67,24 @@ src/scryfall.js      Kartenbilder/-daten mit Cache
 src/sources/*.js     Archidekt, MTGGoldfish, Moxfield
 public/              Weboberfläche (Vanilla JS)
 ```
+
+## Android-App
+
+`android/` verpackt Weboberfläche und Crawler als installierbare APK. Die Logik aus `src/` läuft
+unverändert im Handy (in einer WebView); nur Netzwerk und Dateien gehen über eine kleine native Brücke:
+
+- **HTTP** läuft über Java statt `fetch`, damit es keine CORS-Sperren gibt (`android/web/bridge.js`).
+- **Daten** liegen wie am PC als `data/decks.json` und `data/cards.json`, nur im privaten App-Speicher
+  (`android/web/node-fs.js`). Beim Deinstallieren der App gehen sie verloren.
+
+Bauen (ohne Gradle/Android Studio, Werkzeuge aus Ubuntu/Debian):
+
+```bash
+sudo apt-get install android-sdk-build-tools android-sdk-platform-23 apksigner zipalign dalvik-exchange
+PATH=$PATH:/usr/lib/android-sdk/build-tools/debian android/build.sh   # -> android/build/magic-crawler.apk
+```
+
+Signiert wird mit dem Debug-Schlüssel `android/debug.keystore` (Passwort `android`). Er liegt bewusst im
+Repo, damit neue Versionen sich über die alte installieren lassen, ohne dass die Daten verloren gehen.
+
+Installieren: APK aufs Handy kopieren, antippen und „Aus dieser Quelle installieren“ erlauben.

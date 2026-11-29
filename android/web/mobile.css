@@ -1,0 +1,14 @@
+/* Ergänzungen für die Android-App */
+#aside-toggle { display: none; }
+@media (max-width: 1000px) {
+  header { flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px; }
+  header .logo { flex: 1; }
+  #search { order: 3; flex-basis: 100%; max-width: none; }
+  #aside-toggle { display: inline-block; }
+  .layout { padding: 10px; }
+  .layout > aside { display: none; }
+  .layout > aside.open { display: block; }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+  #preview { display: none !important; }
+}
+#status:empty { display: none; }
